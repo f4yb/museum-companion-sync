@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>UoN Archaeology Museum - Companion Sync</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="/socket.io/socket.io.js"></script>
+</head>
+<body>
+    <div id="join-overlay" class="overlay">
+        <div class="card">
+            <h2>Visit together</h2>
+            <p>Enter your name and a room code. Everyone in your group uses the same code, including a remote friend or the gallery screen.</p>
+            <input id="name-input" placeholder="Your name (e.g. Sam)" maxlength="20">
+            <input id="room-input" placeholder="Room code (e.g. ABCD)" maxlength="6">
+            <div class="row">
+                <button id="join-btn" class="mode-btn active">Join room</button>
+                <button id="new-room-btn" class="mode-btn">Create new room</button>
+            </div>
+        </div>
+    </div>
+
+    <header class="app-header">
+        <div class="header-left">
+            <h1>UoN Archaeology Museum</h1>
+            <span class="subtitle">Digital Companion Sync System</span>
+        </div>
+        <div id="connection-status" class="status-badge offline">
+            <span class="status-dot"></span>
+            <span id="status-text">Not connected</span>
+        </div>
+    </header>
+
+    <div class="app-layout">
+        <main class="primary-panel">
+            <nav class="quadrant-controls">
+                <button class="mode-btn active" id="btn-stdp"><span class="mode-code">STDP</span> Live Co-Inspection</button>
+                <button class="mode-btn" id="btn-dtsp"><span class="mode-code">DTSP</span> Visitor Echoes</button>
+                <button class="mode-btn" id="btn-stsp"><span class="mode-code">STSP</span> In-Gallery Sync</button>
+            </nav>
+
+            <div class="exhibit-selector-bar">
+                <label for="exhibit-select">Select Exhibit: </label>
+                <select id="exhibit-select"></select>
+            </div>
+
+            <div id="echo-gate" class="echo-gate" hidden></div>
+
+            <div id="exhibit-viewport">
+                <img src="Terra-sigillata.jpg" alt="Museum artefact" id="artefact-img">
+                <div id="pin-overlay"></div>
+            </div>
+
+            <div class="instructions-card"><p id="instructions-text"></p></div>
+        </main>
+
+        <aside class="sidebar-panel">
+            <section class="panel-section">
+                <h3>Artefact Information</h3>
+                <table class="metadata-table">
+                    <tr><th>Period:</th><td id="meta-period"></td></tr>
+                    <tr><th>Material:</th><td id="meta-material"></td></tr>
+                    <tr><th>Origin:</th><td id="meta-origin"></td></tr>
+                </table>
+            </section>
+            <section class="panel-section">
+                <h3>Active Mode</h3>
+                <div id="mode-description" class="info-box"></div>
+            </section>
+            <section class="panel-section">
+                <h3>Who's in your group</h3>
+                <ul id="presence" class="presence"></ul>
+            </section>
+            <section class="panel-section" id="screen-section" hidden>
+                <h3>Shared gallery screen</h3>
+                <p class="small">Open this on the display-case screen. Your taps appear there, labelled with your name.</p>
+                <a id="screen-link" href="#" target="_blank">Open gallery screen</a>
+            </section>
+            <section class="panel-section" id="echo-section" hidden>
+                <h3>Visitor note</h3>
+                <div id="echo-detail" class="small">Tap a green marker to read a note.</div>
+            </section>
+        </aside>
+    </div>
+
+    <div id="note-modal" class="overlay" hidden>
+        <div class="card">
+            <h2>Leave a note for future visitors</h2>
+            <textarea id="note-text" maxlength="280" rows="4" placeholder="What did you notice here?"></textarea>
+            <div class="row">
+                <button id="note-post" class="mode-btn active">Post note</button>
+                <button id="note-cancel" class="mode-btn">Cancel</button>
+            </div>
+        </div>
+    </div>
+    <div id="toast" class="toast" hidden></div>
+
+    <script src="exhibits.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

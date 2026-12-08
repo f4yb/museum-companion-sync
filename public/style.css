@@ -1,0 +1,428 @@
+body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    background: #f0f2f5;
+    color: black;
+    margin: 0;
+    padding: 0;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.app-header {
+    background: #1e293b;
+    color: white;
+    padding: 12px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+.app-header h1 {
+    margin: 0;
+    font-size: 1.30rem;
+}
+
+.subtitle {
+    font-size: 1rem;
+    color: rgb(252, 166, 244);
+}
+
+/* Layout */
+.app-layout {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 15px;
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 0 20px;
+}
+
+.sidebar-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.primary-panel {
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+    text-align: center;
+}
+
+.panel-section {
+    background-color: white;
+    padding: 16px;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+}
+
+.panel-section h3 {
+    margin-top: 0;
+    font-size: 0.95rem;
+    color: rgb(71, 85, 105);
+    border-bottom: 2px solid rgb(241, 245, 249);
+    padding-bottom: 6px;
+}
+
+.small {
+    font-size: 0.85rem;
+    color: #475569;
+    line-height: 1.4;
+}
+
+.status-badge {
+    background-color: #0284c7;
+    color: white;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.status-badge.offline {
+    background-color: #64748b;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    background: #4ade80;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.status-badge.offline .status-dot {
+    background: #f87171;
+}
+
+/* Control buttons styling */
+.quadrant-controls {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 15px;
+}
+
+.mode-code {
+    background: rgb(226, 232, 240);
+    padding: 2px 5px;
+    border-radius: 4px;
+    font-size: 0.7rem;
+    margin-right: 5px;
+}
+
+.mode-btn {
+    padding: 8px 16px;
+    border: 1px solid rgb(203, 213, 225);
+    background: rgb(248, 250, 252);
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: all 0.2s ease;
+}
+
+.mode-btn:hover {
+    background: rgb(241, 245, 249);
+    border-color: rgb(148, 163, 184);
+}
+
+.mode-btn.active {
+    background: rgb(37, 99, 235);
+    color: rgb(255, 255, 255);
+    border-color: rgb(37, 99, 235);
+}
+
+.mode-btn.active:hover {
+    background: rgb(29, 78, 216);
+}
+
+.mode-btn.active .mode-code {
+    background: rgb(29, 78, 216);
+    color: white;
+}
+
+/* Exhibit viewport styling */
+.exhibit-selector-bar {
+    margin-bottom: 16px;
+    font-size: 0.9rem;
+}
+
+#exhibit-select {
+    padding: 6px 12px;
+    border-radius: 4px;
+    border: 1px solid rgb(203, 213, 225);
+    max-width: 100%;
+}
+
+#exhibit-viewport {
+    position: relative;
+    display: inline-block;
+    border: 2px solid rgb(226, 232, 240);
+    border-radius: 8px;
+    overflow: hidden;
+    max-width: 500px;
+    cursor: crosshair;
+}
+
+#artefact-img {
+    width: 100%;
+    display: block;
+}
+
+#pin-overlay {
+    position: absolute;
+    top: 0; 
+    left: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.instructions-card {
+    margin-top: 14px;
+    padding: 2px 14px;
+    background: rgb(239, 246, 255);
+    border: 1px solid rgb(191, 219, 254);
+    border-radius: 6px;
+    font-size: 0.9rem;
+    color: #334155;
+}
+
+.echo-gate {
+    background: rgb(236, 253, 245);
+    border: 1px solid rgb(167, 243, 208);
+    border-radius: 6px;
+    padding: 8px 12px;
+    margin-bottom: 14px;
+    font-size: 0.9rem;
+}
+
+.echo-gate .mode-btn {
+    margin-left: 8px;
+    padding: 5px 10px;
+}
+
+/* Pins with CSS animations */
+.live-pin {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: #df5394;
+    border: 2px solid white;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 10px rgb(216, 96, 162);
+    animation: pulse 1.5s infinite;
+}
+
+.pin-label {
+    position: absolute;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    background: #1e293b;
+    color: white;
+    font-size: 11px;
+    padding: 1px 6px;
+    border-radius: 4px;
+    pointer-events: none;
+}
+
+.cursor-dot {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border: 3px solid;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0.8;
+    pointer-events: none;
+}
+
+.cursor-dot .pin-label {
+    bottom: 16px;
+}
+
+.echo-pin {
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    background: #1cba86;
+    border: 2px solid white;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.echo-pin:hover {
+    transform: translate(-50%, -50%) scale(1.2);
+}
+
+@keyframes pulse {
+    0% { transform: translate(-50%, -50%) scale(0.9); }
+    50% { transform: translate(-50%, -50%) scale(1.25); } 
+    100% { transform: translate(-50%, -50%) scale(0.9); }
+}
+
+.metadata-table {
+    width: 100%;
+    font-size: 0.85rem;
+    border-collapse: collapse;
+}
+
+.metadata-table th {
+    color: #64748b;
+    font-weight: 500;
+}
+
+.metadata-table th, .metadata-table td {
+    text-align: left;
+    padding: 6px 0;
+    border-bottom: 1px solid #f1dede;
+}
+
+.info-box {
+    font-size: 0.85rem;
+    color: #334155;
+    line-height: 1.4;
+    background-color: white;
+    padding: 10px;
+    border-left: 3px solid #252552;
+    border-radius: 0 4px 4px 0;
+}
+
+/* Group list */
+.presence {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+.presence li {
+    padding: 5px 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.presence li.go {
+    cursor: pointer;
+    text-decoration: underline dotted;
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+    flex: none;
+}
+
+/* Join and note popups */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(15, 23, 42, 0.75);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 50;
+}
+
+.card {
+    background: white;
+    padding: 24px;
+    border-radius: 8px;
+    width: 340px;
+    max-width: 90vw;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.card h2 {
+    margin: 0;
+    font-size: 1.2rem;
+}
+
+.card p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: #475569;
+}
+
+.card input, .card textarea {
+    padding: 8px;
+    border: 1px solid rgb(203, 213, 225);
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 0.95rem;
+}
+
+.row {
+    display: flex;
+    gap: 8px;
+}
+
+.toast {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #1e293b;
+    color: white;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    z-index: 60;
+}
+
+/* Gallery screen */
+.screen-stage {
+    display: grid;
+    grid-template-columns: 1fr 280px;
+    gap: 20px;
+    padding: 20px;
+    align-items: start;
+}
+
+#exhibit-viewport.big {
+    max-width: 760px;
+}
+
+.big-pin {
+    width: 32px;
+    height: 32px;
+}
+
+.big-pin .pin-label {
+    font-size: 16px;
+    bottom: 38px;
+}
+
+/* Phones */
+@media (max-width: 800px) {
+    .app-layout, .screen-stage {
+        grid-template-columns: 1fr;
+    }
+
+    .app-header {
+        flex-direction: column;
+        gap: 8px;
+    }
+}

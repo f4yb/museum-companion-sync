@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Gallery Screen</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="/socket.io/socket.io.js"></script>
+</head>
+<body>
+    <div id="screen-join" class="overlay"><div class="card">
+        <h2>Gallery screen</h2>
+        <input id="room" placeholder="Room code" maxlength="6">
+        <button id="go" class="mode-btn active">Start</button>
+    </div></div>
+
+    <div id="screen-main" hidden>
+        <header class="app-header">
+            <h1 id="s-title">Waiting for a visitor…</h1>
+            <span class="subtitle">Room <strong id="s-room"></strong> · point things out from your phone</span>
+        </header>
+        <div class="screen-stage">
+            <div id="exhibit-viewport" class="big"><img id="artefact-img" alt=""><div id="pin-overlay"></div></div>
+            <aside class="panel-section">
+                <h3>Pointing now</h3>
+                <ul id="legend" class="presence"></ul>
+                <p id="s-meta" class="small"></p>
+            </aside>
+        </div>
+    </div>
+
+    <script src="exhibits.js"></script>
+    <script>
+        const socket = io();
+        const $ = id => document.getElementById(id);
+        const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+        let room = '', exhibit = null, pins = {};
+
+        const join = () => socket.emit('join', { room, name: 'Gallery Screen', role: 'screen', exhibit: null });
+        socket.on('connect', () => { if (room) join(); });
+
+        function start(code) {
+            room = code.toUpperCase();
+            if (!room) return;
+            $('screen-join').hidden = true; $('screen-main').hidden = false; $('s-room').textContent = room;
+            join();
+        }
+        $('go').onclick = () => start($('room').value.trim());
+        start(new URLSearchParams(location.search).get('room') || '');
+
+        function setExhibit(k) {
+            if (!EXHIBITS[k] || k === exhibit) return;
+            exhibit = k;
+            const e = EXHIBITS[k];
+            $('artefact-img').src = e.image;
+            $('s-title').textContent = e.title;
+            $('s-meta').textContent = `${e.material} · ${e.origin}`;
+            $('pin-overlay').innerHTML = ''; pins = {};
+        }
+        socket.on('presence', list => {
+            const people = list.filter(p => p.role !== 'screen');
+            if (!exhibit && people.length) setExhibit(people[0].exhibit);
+            $('legend').innerHTML = people.map(p => `<li><span class="dot" style="background:${p.colour}"></span>${esc(p.name)}</li>`).join('');
+        });
+        socket.on('exhibit-changed', d => setExhibit(d.exhibit));   // screen follows the group
+        socket.on('pin', d => {
+            if (d.mode !== 'STSP') return;
+            setExhibit(d.exhibit);
+            let el = pins[d.id];
+            if (!el) { el = document.createElement('div'); el.className = 'live-pin big-pin'; $('pin-overlay').appendChild(el); pins[d.id] = el; }
+            el.style.left = d.x + '%'; el.style.top = d.y + '%'; el.style.background = d.colour;
+            el.innerHTML = `<span class="pin-label">${esc(d.name)}</span>`;
+            clearTimeout(el._t);
+            el._t = setTimeout(() => { el.remove(); delete pins[d.id]; }, 10000);
+        });
+    </script>
+</body>
+</html>
